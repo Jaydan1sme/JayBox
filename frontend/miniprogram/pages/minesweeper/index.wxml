@@ -1,0 +1,69 @@
+<view class="screen mine-screen {{theme}}">
+  <jb-nav title="扫雷" back="{{true}}"/>
+  <view class="content">
+    <view class="board-heading row">
+      <view><text class="board-title">{{difficulty}}</text><text class="specs muted">{{specs}}</text></view>
+      <button id="mine-setup" class="setup-button" bindtap="openSetup">新棋盘 <text aria-hidden="true">＋</text></button>
+    </view>
+    <view class="meters">
+      <view><text class="meter-label">剩余雷数</text><text class="meter-value">{{remaining}}</text></view>
+      <view><text class="meter-label">用时</text><text class="meter-value">{{clock}}</text></view>
+      <view><text class="meter-label">本地最佳</text><text class="meter-value">{{best}}</text></view>
+    </view>
+    <view class="board-panel panel">
+      <view class="row board-toolbar">
+        <view class="status"><view class="status-dot {{status}} {{paused ? 'idle' : ''}}"/>{{paused ? '已暂停' : status === 'playing' ? '进行中' : status === 'won' ? '排雷成功' : status === 'lost' ? '已触雷' : '准备开始'}}</view>
+        <button wx:if="{{status === 'playing' && !paused}}" id="mine-pause" class="toolbar-action" bindtap="pause"><text class="pause-icon" aria-hidden="true"/>暂停</button>
+        <text wx:elif="{{boardWidth > 612 || boardHeight > 612}}" class="board-scroll muted">滑动查看全盘</text>
+      </view>
+      <view class="board-frame" style="width:{{boardWidth + 8}}rpx">
+        <scroll-view wx:if="{{!paused && !setup}}" class="board-scrollview" scroll-x="{{true}}" scroll-y="{{true}}" style="height:{{boardHeight}}rpx">
+          <view class="board" style="width:{{boardWidth}}rpx;grid-template-columns:repeat({{cols}},1fr)">
+            <view wx:for="{{tiles}}" wx:key="id" id="tile-{{item.id}}" data-id="{{item.id}}"
+              class="tile {{item.state}}" aria-label="第{{item.id + 1}}格，{{item.label}}" aria-role="button"
+              bindtouchstart="touchStart" bindtap="tapTile" bindlongpress="holdTile">
+              <view class="tile-face">
+                <text wx:if="{{item.number}}" class="number n{{item.number}}">{{item.number}}</text>
+                <view wx:elif="{{item.state === 'flag'}}" class="flag-symbol"/>
+                <view wx:elif="{{item.state === 'mine' || item.state === 'exploded'}}" class="mine-symbol"/>
+                <text wx:elif="{{item.state === 'wrong'}}" class="wrong-symbol">×</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+        <view wx:elif="{{paused}}" class="paused-board" style="height:{{boardHeight}}rpx">
+          <view class="pause-mark" aria-hidden="true">Ⅱ</view>
+          <text class="pause-title">棋盘已暂停</text><button id="mine-resume" class="primary resume" bindtap="resume">继续游戏</button>
+        </view>
+        <view wx:else class="board-placeholder" style="height:{{boardHeight}}rpx"/>
+      </view>
+      <view wx:if="{{status === 'lost' || status === 'won'}}" class="result row">
+        <view><text class="result-title">{{status === 'lost' ? '踩到地雷了' : '安全区已全部清除'}}</text>
+          <text class="muted">{{newRecord ? '刷新本局难度的最佳成绩' : '本局用时 ' + clock}}</text></view>
+        <button class="secondary" bindtap="openSetup">再来一局</button>
+      </view>
+      <view wx:else class="mode-row row">
+        <text class="mode-label">点按操作</text>
+        <view class="mode-switch"><button class="{{!flagMode ? 'selected' : ''}}" data-mode="reveal" bindtap="setMode">翻开</button><button id="mine-mode" class="{{flagMode ? 'selected' : ''}}" data-mode="flag" bindtap="setMode">插旗</button></view>
+      </view>
+    </view>
+    <view class="howto"><text class="hint-title">玩法</text><text>首次翻开必定安全。长按格子可插旗或拔旗。数字周围的旗数与数字相同后，轻点数字即可展开相邻格子。</text></view>
+  </view>
+  <view wx:if="{{setup}}" class="sheet-mask" bindtap="closeSetup">
+    <view class="sheet" catchtap="noop">
+      <view class="row"><text class="section-title">新棋盘</text><button class="cancel" bindtap="closeSetup">取消</button></view>
+      <view class="choices">
+        <button wx:for="{{choices}}" wx:key="*this" data-index="{{index}}" id="difficulty-{{index}}" class="choice {{choice === index ? 'active' : ''}}" bindtap="chooseDifficulty">{{item}}</button>
+      </view>
+      <view wx:if="{{choice === 3}}" class="custom">
+        <view class="field"><text>行数</text><input type="number" maxlength="2" value="{{formRows}}" data-field="formRows" bindinput="inputCustom" aria-label="自定义行数"/></view>
+        <view class="field"><text>列数</text><input type="number" maxlength="2" value="{{formCols}}" data-field="formCols" bindinput="inputCustom" aria-label="自定义列数"/></view>
+        <view class="field"><text>雷数</text><input type="number" maxlength="3" value="{{formMines}}" data-field="formMines" bindinput="inputCustom" aria-label="自定义雷数"/></view>
+      </view>
+      <view wx:else class="selection-info">{{choice === 0 ? '9 行 × 9 列 · 10 颗雷' : choice === 1 ? '16 行 × 16 列 · 40 颗雷' : '16 行 × 30 列 · 99 颗雷'}}</view>
+      <view wx:if="{{formError}}" class="form-error" role="alert">{{formError}}</view>
+      <text wx:if="{{status === 'playing'}}" class="replace-note muted">开始新局将替换当前进度。</text>
+      <button id="mine-start" class="primary" bindtap="startBoard">开始新局</button>
+    </view>
+  </view>
+</view>

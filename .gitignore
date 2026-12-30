@@ -1,0 +1,13 @@
+node_modules/
+frontend/.test-build/
+frontend/miniprogram/**/*.js
+frontend/miniprogram/**/*.js.map
+frontend/project.private.config.json
+backend/target/
+/archive/
+.env*
+!.env.example
+*.log
+.idea/
+.vscode/
+.DS_Store

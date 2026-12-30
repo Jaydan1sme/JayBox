@@ -1,0 +1,81 @@
+<view class="screen dice-screen {{theme}} palette-{{prefs.palette}}">
+  <jb-nav title="摇骰子" back="{{true}}"/>
+  <view class="content">
+    <view class="row tray-heading">
+      <text class="mode-caption">{{prefs.cup ? '盖盅' : '公开'}} · {{prefs.count}} 颗</text>
+      <button class="gear" id="dice-settings" aria-label="骰子设置" bindtap="openSettings" disabled="{{rolling}}">
+        <image src="/assets/settings.svg"/><text>设置</text>
+      </button>
+    </view>
+    <view class="tray {{rolling ? 'toss' : ''}} {{prefs.cup ? 'with-cup' : ''}} {{lifting ? 'dragging' : ''}}"
+      style="--roll-time:{{rollDuration}}ms;--lift:{{lift}}px;--mask-top:{{100 - reveal}}%;--u:{{stageUnit}}px;--rack-height:{{rackHeight * stageUnit}}px;--cup-width:{{cupWidth * stageUnit}}px;--cup-height:{{cupHeight * stageUnit}}px">
+      <view class="tray-line"></view>
+      <view class="rack-mask" aria-hidden="{{covered || rolling}}">
+        <view class="rack">
+          <view wx:for="{{faces}}" wx:key="slot" wx:for-item="die" class="die {{die.number === 0 ? 'empty' : ''}}" aria-label="{{rolling ? '滚动中' : (die.number ? '朝上 ' + die.number + ' 点' : '待掷')}}">
+            <view wx:if="{{die.number === 0}}" class="ghost"></view>
+            <view wx:else class="die-camera" aria-hidden="true">
+              <view class="die-cube">
+                <view wx:for="{{die.surfaces}}" wx:key="side" wx:for-item="face"
+                  class="die-face die-{{face.side}} {{face.value === 1 || face.value === 4 ? 'red' : ''}}" data-value="{{face.value}}">
+                  <view wx:for="{{face.pips}}" wx:key="i" wx:for-item="pip" class="cell"><view wx:if="{{pip.on}}" class="pip"></view></view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{prefs.cup}}" class="cup-lift">
+        <view class="cup">
+          <view class="cup-body">
+            <image wx:if="{{texture}}" class="cup-texture" mode="aspectFill" src="{{texture}}" binderror="hideBrokenTexture"/>
+            <view class="cup-shade"></view>
+          </view>
+          <view class="cup-top"></view><view class="cup-band"></view>
+        </view>
+      </view>
+      <view wx:if="{{prefs.cup && rolled && !rolling}}" class="tray-gesture"
+        bindtouchstart="startLift" catchtouchmove="moveLift" bindtouchend="endLift" bindtouchcancel="cancelLift"></view>
+      <text class="tray-caption">{{rolling ? '摇动中…' : (rolled ? (prefs.cup ? (covered ? '上滑开盅' : '下滑盖回') : '骰子已落定') : '等待第一次掷骰')}}</text>
+    </view>
+    <view class="actions">
+      <button class="primary" id="roll" bindtap="roll" disabled="{{rolling}}">{{rolling ? '掷骰中…' : (rolled ? '再掷一次' : '掷骰子')}}</button>
+    </view>
+  </view>
+  <view wx:if="{{settingsOpen}}" class="sheet-mask" bindtap="closeSettings">
+    <view class="sheet dice-sheet" catchtap="noop">
+      <view class="row"><text class="section-title">骰子设置</text><button class="sheet-done" bindtap="closeSettings">完成</button></view>
+      <view class="row option">
+        <text>模式</text>
+        <view class="segments">
+          <button class="{{!prefs.cup ? 'chosen' : ''}}" bindtap="chooseMode" data-mode="public">公示</button>
+          <button class="{{prefs.cup ? 'chosen' : ''}}" bindtap="chooseMode" data-mode="cup">盖盅</button>
+        </view>
+      </view>
+      <view class="row"><text>骰子数量</text><text class="muted">{{prefs.count}} 颗</text></view>
+      <view class="count-options"><button wx:for="{{counts}}" wx:key="*this" class="{{item === prefs.count ? 'selected' : ''}}" disabled="{{rolling}}" data-count="{{item}}" bindtap="chooseCount">{{item}}</button></view>
+      <view class="palette-setting">
+        <text>背景配色</text>
+        <view class="palette-options">
+          <button wx:for="{{palettes}}" wx:key="key" class="palette-choice {{prefs.palette === item.key ? 'selected' : ''}}"
+            id="palette-{{item.key}}" aria-pressed="{{prefs.palette === item.key}}" data-palette="{{item.key}}" bindtap="choosePalette">
+            <view class="swatch palette-{{item.key}}"></view><text>{{item.label}}</text>
+          </button>
+        </view>
+      </view>
+      <view class="row option"><text>摇一摇掷骰</text><switch data-key="shake" checked="{{prefs.shake}}" bindchange="toggleSetting" color="#397558"/></view>
+      <view class="row option"><text>摇骰音效</text><switch id="roll-sound" checked="{{sound}}" bindchange="changeSound" color="#397558"/></view>
+      <view class="row option">
+        <view class="row texture-label">
+          <image wx:if="{{texturePreview || texture}}" mode="aspectFill" src="{{texturePreview || texture}}" class="texture-preview"/>
+          <text>骰盅贴图</text>
+        </view>
+        <button class="sheet-link" id="select-cup-texture" bindtap="selectTexture">从相册选择</button>
+      </view>
+      <view wx:if="{{texturePreview || texture}}" class="row texture-actions">
+        <button wx:if="{{texturePreview}}" class="primary" id="apply-cup-texture" bindtap="applyTexture">应用贴图</button>
+        <button wx:if="{{texture}}" class="secondary" id="reset-cup-texture" bindtap="resetTexture">恢复默认</button>
+      </view>
+    </view>
+  </view>
+</view>

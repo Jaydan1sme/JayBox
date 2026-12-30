@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/minesweeper/index",
+    "pages/dice/index",
+    "pages/party-cards/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "@page",
+    "backgroundTextStyle": "@loading"
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "jb-nav": "/components/nav/index"
+  }
+}

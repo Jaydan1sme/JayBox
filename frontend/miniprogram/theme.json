@@ -1,0 +1,10 @@
+{
+  "light": {
+    "page": "#f5f5f7",
+    "loading": "dark"
+  },
+  "dark": {
+    "page": "#101012",
+    "loading": "light"
+  }
+}

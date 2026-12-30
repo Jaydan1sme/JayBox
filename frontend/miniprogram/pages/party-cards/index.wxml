@@ -1,0 +1,67 @@
+<view class="screen {{theme}}">
+  <jb-nav title="小姐牌" back="{{true}}"/>
+  <view class="content">
+    <view class="row table-heading"><text class="section-title">牌桌</text><button class="edit" bindtap="openRules">编辑牌规</button></view>
+    <view class="table">
+      <view class="cloth-edge"></view>
+      <view class="table-info"><text>剩余 {{left}} 张</text><text>{{drawn}} / 52</text></view>
+      <view class="deck {{dealing ? 'dealing' : ''}}">
+        <view wx:if="{{left > 0}}" class="under-card"></view>
+        <view wx:if="{{current}}" class="playing-card face {{current.red ? 'red' : ''}}" aria-label="{{current.name}}{{current.rank}}">
+          <view class="corner"><text>{{current.rank}}</text><text>{{current.mark}}</text></view>
+          <text class="center-suit">{{current.mark}}</text>
+          <view class="corner lower"><text>{{current.rank}}</text><text>{{current.mark}}</text></view>
+        </view>
+        <view wx:else class="playing-card back" aria-label="待抽牌的牌堆"><view class="back-frame"><view class="medallion">♠</view></view></view>
+      </view>
+    </view>
+    <view class="panel task">
+      <view wx:if="{{current}}" class="row"><text class="rank-tag {{current.red ? 'warm' : ''}}">{{current.mark}} {{current.name}}{{current.rank}}</text><text class="muted">{{current.skipped ? '已跳过' : '第 ' + drawn + ' 张'}}</text></view>
+      <text class="task-title">{{current ? current.rule.title : '轮到谁先抽？'}}</text>
+      <text class="task-desc">{{current ? current.rule.description : '抽一张牌，看看这个点数对应的聚会任务。每个任务都可以跳过。'}}</text>
+      <view wx:if="{{current}}" class="task-actions row">
+        <button class="keep" id="retain-card" disabled="{{current.retainedStatus || dealing}}" bindtap="retain">{{current.retainedStatus === 'used' ? '已用' : (current.retainedStatus === 'pending' ? '已留牌' : '留着用')}}</button>
+        <button class="skip" id="skip" disabled="{{current.skipped || dealing}}" bindtap="skip">{{current.skipped ? '已跳过本次任务' : '跳过本次任务'}}</button>
+      </view>
+    </view>
+    <button wx:if="{{left > 0}}" id="draw" class="primary" disabled="{{dealing}}" bindtap="drawCard">{{drawn ? '抽下一张' : '抽第一张'}}</button>
+    <view wx:else class="finished"><text>本局 52 张牌已抽完</text><button class="primary" bindtap="newDeck" disabled="{{dealing}}">洗牌开新局</button></view>
+    <view class="row tools">
+      <button class="secondary" id="open-retained" bindtap="openRetained">留用牌（{{retainedCards.length}}）</button>
+      <button class="secondary" id="open-history" bindtap="openHistory">抽牌历史</button>
+      <button wx:if="{{left > 0}}" class="secondary" bindtap="newDeck" disabled="{{dealing}}">重新洗牌</button>
+    </view>
+  </view>
+  <view wx:if="{{sheet}}" class="sheet-mask" bindtap="closeSheet">
+    <view class="sheet card-sheet" catchtap="noop">
+      <view class="row sheet-head"><text class="section-title">{{sheet === 'rules' ? '编辑牌规' : (sheet === 'retained' ? '留用牌' : '抽牌历史')}}</text><button class="close" bindtap="closeSheet">关闭</button></view>
+      <scroll-view class="sheet-scroll" scroll-y="{{true}}">
+        <block wx:if="{{sheet === 'rules'}}">
+          <view class="rank-picker"><button wx:for="{{ranks}}" wx:key="*this" class="{{rank === item ? 'picked' : ''}}" bindtap="chooseRank" data-rank="{{item}}">{{item}}</button></view>
+          <text class="field-label">{{rank}} 的任务名称</text>
+          <input class="field" maxlength="16" value="{{draftTitle}}" bindinput="typeTitle" placeholder="输入名称"/>
+          <text class="field-label">任务说明</text>
+          <textarea class="field description" maxlength="160" value="{{draftDescription}}" bindinput="typeDescription" placeholder="输入任务说明" adjust-position="{{true}}"/>
+          <text wx:if="{{error}}" class="error">{{error}}</text>
+          <button class="primary save" bindtap="saveRule">保存 {{rank}} 的牌规</button>
+          <button class="reset" bindtap="resetRules">恢复全部默认牌规</button>
+        </block>
+        <block wx:else>
+          <view wx:if="{{sheet === 'retained' ? !retainedCards.length : !drawn}}" class="empty-history">{{sheet === 'retained' ? '本局暂无待用牌' : '还没有抽过牌'}}</view>
+          <view wx:for="{{sheet === 'retained' ? retainedCards : history}}" wx:key="id" class="history-item">
+            <view class="mini-card {{item.red ? 'warm' : ''}}">{{item.rank}}<text>{{item.mark}}</text></view>
+            <view class="history-copy">
+              <text>{{item.rule.title}}</text><text class="muted">第 {{item.turn}} 张 · {{item.name}}{{item.rank}}</text>
+              <text wx:if="{{sheet === 'retained'}}" class="muted retained-rule">{{item.rule.description}}</text>
+            </view>
+            <button wx:if="{{sheet === 'retained'}}" class="use-card" data-id="{{item.id}}" bindtap="useRetained">标记已用</button>
+            <view wx:else class="history-status">
+              <text wx:if="{{item.retainedStatus}}" class="muted {{item.retainedStatus === 'pending' ? 'pending' : ''}}">{{item.retainedStatus === 'pending' ? '待用' : '已用'}}</text>
+              <text wx:if="{{item.skipped}}" class="muted">已跳过</text>
+            </view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+</view>

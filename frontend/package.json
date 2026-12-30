@@ -1,0 +1,13 @@
+{
+  "name": "jaybox-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "5.2.1",
+    "typescript": "5.9.3"
+  }
+}

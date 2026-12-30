@@ -1,0 +1,23 @@
+<view class="screen {{theme}}">
+  <jb-nav title="JayBox"/>
+  <view class="content">
+    <view class="home-heading row"><text>游戏大厅</text><button class="settings" aria-label="设置" bindtap="showSettings"><image src="/assets/settings.svg"/></button></view>
+    <view class="shelves">
+      <button wx:for="{{games}}" wx:key="path" id="{{item.path}}" data-index="{{index}}" class="game {{item.art}}" bindtap="play" hover-class="press">
+        <view class="copy"><text class="kind">{{item.category}}</text><text class="game-title">{{item.name}}</text><text class="english">{{item.en}}</text></view>
+        <image class="art" mode="aspectFit" src="/assets/{{item.art}}.svg"/>
+        <view class="arrow">↗</view>
+      </button>
+    </view>
+    <view class="foot"><text>JayBox</text><text>版本 1.0</text></view>
+  </view>
+  <view wx:if="{{settings}}" class="sheet-mask" bindtap="hideSettings">
+    <view class="sheet" catchtap="noop">
+      <view class="row"><text class="section-title">设置</text><button class="done" bindtap="hideSettings">完成</button></view>
+      <picker range="{{modes}}" value="{{modeIndex}}" bindchange="setMode"><view class="row sheet-row"><text>外观</text><text class="muted">{{modes[modeIndex]}}　›</text></view></picker>
+      <view class="row sheet-row"><text>音效</text><switch checked="{{prefs.sound}}" color="#397558" data-key="sound" bindchange="toggle"/></view>
+      <view class="row sheet-row"><text>触感反馈</text><switch checked="{{prefs.haptic}}" color="#397558" data-key="haptic" bindchange="toggle"/></view>
+      <button class="secondary share" open-type="share">分享 JayBox</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+<view class="nav" style="padding-top:{{top}}px">
+  <view class="nav-inner" style="height:{{height}}px;padding-right:{{right}}px">
+    <button wx:if="{{back}}" aria-label="返回大厅" bindtap="goBack" class="nav-back"><view class="chevron"></view></button>
+    <image wx:else class="brand-mark" src="/assets/mark.svg" />
+    <text class="nav-title">{{title}}</text>
+  </view>
+</view>
