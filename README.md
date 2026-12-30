@@ -45,11 +45,11 @@ java -jar backend/target/jaybox-api-1.0.0.jar
 
 - [需求与验收](docs/REQUIREMENTS.md)
 - [技术架构](docs/ARCHITECTURE.md)
-- [界面设计](docs/DESIGN.md)
+- [设计语言与界面规范](docs/DESIGN.md) · 品牌字标、颜色、字号和各页面设计方向
 - [小姐牌规则调研](docs/PARTY_CARD_RESEARCH.md)
 - [测试报告](docs/TEST_REPORT.md)
 - [本地体验和发布准备](docs/RELEASE.md)
-- [开发约定](AGENTS.md)
+- [开发约定](AGENTS.md) · AI agent 的工作范围、代码修改与验证规范
 
 ## 本地目录
 
