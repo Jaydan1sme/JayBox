@@ -8,20 +8,20 @@
 }
 .board-heading {margin:12rpx 0 26rpx}
 .board-title,.specs,.meter-label,.meter-value,.result-title,.hint-title {display:block}
-.board-title {font-size:52rpx;font-weight:720;letter-spacing:-2rpx}
+.board-title {font-size:var(--title);font-weight:var(--bold);letter-spacing:-1rpx}
 .specs {margin-top:4rpx;font-variant-numeric:tabular-nums}
-.setup-button {background:var(--surface);border:1rpx solid var(--line);padding:16rpx 23rpx;border-radius:28rpx;font-size:27rpx;font-weight:600}
+.setup-button {min-height:44px;background:var(--surface);border:1rpx solid var(--line);padding:8rpx 24rpx;border-radius:24rpx;font-size:var(--small);font-weight:600}
 .setup-button text {margin-left:6rpx;color:var(--accent)}
 .meters {display:flex;background:var(--soft);padding:24rpx 6rpx;border-radius:var(--radius)}
 .meters>view {flex:1;min-width:0;text-align:center}
 .meters>view+view {border-left:1rpx solid var(--line)}
-.meter-label {color:var(--muted);font-size:23rpx}
-.meter-value {margin-top:6rpx;font-size:40rpx;font-weight:650;line-height:1.1;letter-spacing:-1rpx;font-variant-numeric:tabular-nums}
-.board-panel {padding:0 16rpx;margin:20rpx 0 22rpx;overflow:hidden}
+.meter-label {color:var(--muted);font-size:var(--small)}
+.meter-value {margin-top:8rpx;font-size:40rpx;font-weight:600;line-height:1.1;letter-spacing:-1rpx;font-variant-numeric:tabular-nums}
+.board-panel {padding:0;margin:16rpx 0 24rpx;overflow:hidden;background:transparent;border:0}
 .board-toolbar {min-height:78rpx;padding:0 10rpx}
 .status,.toolbar-action {display:flex;align-items:center;gap:11rpx;font-size:24rpx}
 .status {font-weight:650}
-.toolbar-action {min-height:72rpx;padding:0 6rpx;color:var(--accent)}
+.toolbar-action {min-height:44px;padding:0 8rpx;color:var(--accent)}
 .pause-icon {width:14rpx;height:19rpx;border-left:5rpx solid currentColor;border-right:5rpx solid currentColor}
 .status-dot {width:13rpx;height:13rpx;border-radius:50%;background:var(--muted)}
 .status-dot.playing,.status-dot.won {background:#518c61}
@@ -49,19 +49,19 @@
 .paused-board {display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--soft);min-height:280rpx}
 .pause-mark {background:var(--surface);border-radius:50%;width:80rpx;height:80rpx;line-height:80rpx;text-align:center;font-size:36rpx;color:var(--accent)}
 .pause-title {margin:18rpx 0;font-size:30rpx;font-weight:650}
-.resume {font-size:26rpx;min-height:68rpx}
+.resume {font-size:26rpx}
 .mode-row,.result {min-height:96rpx;padding:14rpx 10rpx}
 .mode-label,.hint-title {font-size:25rpx;font-weight:650}
 .mode-switch,.choices {display:flex;align-items:center;background:var(--bg);padding:5rpx;border-radius:18rpx}
 .mode-switch button,.choice {padding:10rpx 22rpx;font-size:24rpx;color:var(--muted);border-radius:14rpx}
 .mode-switch .selected,.choice.active {color:var(--inverse);background:var(--accent);font-weight:650}
 .result-title {font-size:28rpx;font-weight:680}
-.result .secondary {font-size:24rpx;min-height:68rpx}
+.result .secondary {font-size:var(--small)}
 .howto {font-size:25rpx;line-height:1.65;color:var(--muted);padding:0 6rpx}
 .hint-title {color:var(--ink);margin-bottom:4rpx}
 .choices {margin:30rpx 0 22rpx}
 .choice {flex:1;min-height:68rpx;padding:14rpx 0;font-size:27rpx}
-.cancel {color:var(--accent);padding:10rpx 4rpx}
+.cancel {min-height:44px;color:var(--accent);padding:0 8rpx}
 .custom {display:flex;gap:14rpx;margin:20rpx 0 26rpx}
 .field {flex:1;min-width:0;color:var(--muted);font-size:24rpx}
 .field input {height:78rpx;margin-top:10rpx;padding:0 16rpx;border:1rpx solid var(--line);border-radius:16rpx;font-size:30rpx;color:var(--ink)}

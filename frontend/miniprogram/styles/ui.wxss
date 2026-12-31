@@ -7,7 +7,7 @@ button::after {border:0}
 button[disabled] {opacity:.5}
 button:active,.press {transform:scale(.98);opacity:.9}
 .panel {background:var(--surface);border:1rpx solid var(--line);border-radius:var(--radius);padding:var(--gap);margin:20rpx 0}
-.primary,.secondary {display:flex;align-items:center;justify-content:center;min-height:88rpx;padding:16rpx 28rpx;border-radius:24rpx;font-weight:650}
+.primary,.secondary {display:flex;align-items:center;justify-content:center;min-height:44px;min-height:max(44px,88rpx);padding:16rpx 28rpx;border-radius:24rpx;font-weight:600}
 .primary {background:var(--accent);color:var(--inverse)}
 .secondary {background:var(--soft);color:var(--ink)}
 .row {display:flex;align-items:center;justify-content:space-between;gap:16rpx}
@@ -15,4 +15,4 @@ button:active,.press {transform:scale(.98);opacity:.9}
 .section-title {font-size:34rpx;font-weight:var(--bold)}
 .sheet-mask {position:fixed;z-index:20;inset:0;background:rgba(10,22,17,.4);display:flex;align-items:flex-end;justify-content:center}
 .sheet {width:100%;max-width:960rpx;max-height:85vh;overflow:auto;background:var(--surface);border-radius:40rpx 40rpx 0 0;padding:38rpx 36rpx calc(38rpx + env(safe-area-inset-bottom))}
-.sheet-row {min-height:96rpx;border-bottom:1rpx solid var(--line)}
+.sheet-row {min-height:44px;min-height:max(44px,96rpx);border-bottom:1rpx solid var(--line)}

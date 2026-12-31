@@ -33,6 +33,23 @@ const makeDice = pageFactory('dice');
 const makeCards = pageFactory('party-cards');
 const tap = dataset => ({ currentTarget: { dataset } });
 
+test('dice defaults to ocean only when there is no valid saved palette', () => {
+  const key = 'jaybox:v1:dice-settings';
+  assert.equal(makeDice().data.prefs.palette, 'ocean');
+  try {
+    stored.set(key, { count: 4, cup: false, shake: true });
+    assert.deepEqual(makeDice().data.prefs, { count: 4, cup: false, shake: true, palette: 'ocean' });
+    stored.set(key, { palette: 'unknown' });
+    assert.equal(makeDice().data.prefs.palette, 'ocean');
+    for (const palette of ['graphite', 'forest', 'ocean', 'umber']) {
+      stored.set(key, { palette });
+      assert.equal(makeDice().data.prefs.palette, palette);
+    }
+  } finally {
+    stored.delete(key);
+  }
+});
+
 test('dice settings, rolling lock, covered result and sensor lifecycle', () => {
   const page = makeDice();
   page.onShow();
@@ -69,7 +86,7 @@ test('dice settings, rolling lock, covered result and sensor lifecycle', () => {
   page.onUnload();
   assert.equal(listeners.size, 0);
   const reopened = makeDice();
-  assert.deepEqual(reopened.data.prefs, { count: 6, cup: true, shake: true, palette: 'graphite' });
+  assert.deepEqual(reopened.data.prefs, { count: 6, cup: true, shake: true, palette: 'ocean' });
 });
 
 test('an explicit public mode still persists after the default switches to the cup', () => {
@@ -90,10 +107,10 @@ test('the dice stage uses the target width unless full cup travel needs more hei
 
 test('dice background persists, skips invalid choices, and keeps existing settings', () => {
   const page = makeDice();
-  page.choosePalette(tap({ palette: 'ocean' }));
+  page.choosePalette(tap({ palette: 'graphite' }));
   page.choosePalette(tap({ palette: 'unknown' }));
   assert.deepEqual(makeDice().data.prefs, {
-    count: 6, cup: true, shake: true, palette: 'ocean'
+    count: 6, cup: true, shake: true, palette: 'graphite'
   });
 });
 

@@ -16,11 +16,12 @@ const sides: (keyof DieOrientation)[] = ["top", "bottom", "front", "back", "left
 const palettes = [
   { key: "graphite", label: "墨灰" },
   { key: "forest", label: "墨绿" },
-  { key: "ocean", label: "深蓝" },
+  { key: "ocean", label: "雾蓝灰" },
   { key: "umber", label: "暖棕" }
 ] as const;
 type Palette = typeof palettes[number]["key"];
 interface Settings { count: number; cup: boolean; shake: boolean; palette: Palette }
+const defaultSettings: Settings = { count: 5, cup: true, shake: false, palette: "ocean" };
 
 function validPalette(value: unknown): value is Palette {
   return palettes.some(({ key }) => key === value);
@@ -29,10 +30,10 @@ function validPalette(value: unknown): value is Palette {
 function settings(): Settings {
   const saved = (read(storageKey) || {}) as Partial<Settings>;
   return {
-    count: validCount(saved.count) ? saved.count : 5,
+    count: validCount(saved.count) ? saved.count : defaultSettings.count,
     cup: saved.cup !== false,
     shake: saved.shake === true,
-    palette: validPalette(saved.palette) ? saved.palette : "graphite"
+    palette: validPalette(saved.palette) ? saved.palette : defaultSettings.palette
   };
 }
 
@@ -56,10 +57,10 @@ function present(roll: DiceRoll | null, count: number) {
 Page({
   behaviors: [themeBehavior],
   data: {
-    counts, palettes, prefs: { count: 5, cup: true, shake: false, palette: "graphite" } as Settings,
+    counts, palettes, prefs: defaultSettings,
     rolling: false, rollDuration, stageUnit: 0.8, cupWidth, cupHeight, rackHeight,
     sound: false, lift: 0, reveal: 0, lifting: false,
-    settingsOpen: false, texture: "", texturePreview: "", ...present(null, 5)
+    settingsOpen: false, texture: "", texturePreview: "", ...present(null, defaultSettings.count)
   },
   current: null as DiceRoll | null,
   timer: 0,

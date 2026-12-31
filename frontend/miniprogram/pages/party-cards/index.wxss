@@ -1,8 +1,8 @@
 .table-heading {margin:4rpx 0 22rpx}
-.edit,.close {border-radius:32rpx;background:var(--surface);border:1rpx solid var(--line);color:var(--accent);padding:10rpx 24rpx;font-size:25rpx;font-weight:600}
-.table {height:399rpx;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 40% 0%,#456e62,#244e45 73%,#1c403a);border-radius:36rpx;overflow:hidden}
+.edit,.close {min-height:44px;border-radius:24rpx;background:var(--surface);border:1rpx solid var(--line);color:var(--accent);padding:10rpx 24rpx;font-size:25rpx;font-weight:600}
+.table {height:399rpx;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 40% 0%,#456e62,#244e45 73%,#1c403a);border-radius:var(--radius);overflow:hidden}
 .cloth-edge {position:absolute;inset:15rpx;border:2rpx solid rgba(223,236,210,.24);border-radius:25rpx}
-.table-info {position:absolute;display:flex;justify-content:space-between;top:28rpx;left:36rpx;right:36rpx;color:#e1eadf;font-size:22rpx;letter-spacing:1rpx}
+.table-info {position:absolute;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;top:28rpx;left:36rpx;right:36rpx;color:#e1eadf;font-size:var(--small);letter-spacing:1rpx}
 .deck {position:relative;width:169rpx;height:236rpx;margin-top:18rpx;transform:rotate(-5deg)}
 .playing-card,.under-card {position:absolute;inset:0;border-radius:15rpx;background:#fff9ec;border:2rpx solid #e8e0ce;box-shadow:0 9rpx 24rpx rgba(11,31,24,.3)}
 .under-card {background:#e7dec9;transform:translate(10rpx,5rpx) rotate(9deg)}
@@ -24,14 +24,14 @@
 .warm {color:#a94135}
 .dark .warm,.dark .error {color:#f3a599}
 .task-title,.task-desc,.field-label,.error,.history-copy text,.finished>text {display:block}
-.task-title {font-size:38rpx;font-weight:700;line-height:1.45}
+.task-title {font-size:34rpx;font-weight:var(--bold);line-height:1.35}
 .task .row+.task-title {margin-top:12rpx}
-.task-desc {color:var(--muted);font-size:28rpx;line-height:1.65;margin-top:8rpx;overflow-wrap:break-word}
+.task-desc {color:var(--muted);font-size:var(--body);line-height:1.65;margin-top:8rpx;overflow-wrap:break-word}
 .task-actions {margin-top:14rpx;justify-content:flex-start;flex-wrap:wrap}
-.skip,.keep,.reset {min-height:76rpx;font-size:25rpx;color:var(--accent);font-weight:600}
+.skip,.keep,.reset {min-height:44px;font-size:25rpx;color:var(--accent);font-weight:600}
 .keep {padding:0 22rpx;border-radius:16rpx;background:var(--soft)}
 .tools {margin:15rpx 0}
-.tools button {flex:1;padding:12rpx 8rpx;font-size:25rpx}
+.tools button {flex:1;min-width:0;padding:12rpx 8rpx;font-size:var(--small)}
 .finished>text {text-align:center;color:var(--muted);margin:12rpx 0}
 .card-sheet {overflow:hidden;display:flex;flex-direction:column}
 .sheet-head {flex-shrink:0}
@@ -53,6 +53,6 @@
 .history-copy .muted {margin-top:4rpx;font-weight:400}
 .history-status {display:flex;flex-direction:column;align-items:flex-end;gap:4rpx;flex:none}
 .history-status .pending {color:var(--accent);font-weight:650}
-.use-card {flex:none;min-height:82rpx;padding:0 16rpx;border-radius:16rpx;
+.use-card {flex:none;min-height:44px;padding:0 16rpx;border-radius:16rpx;
   background:var(--soft);color:var(--accent);font-size:24rpx;font-weight:650}
 .history-copy .retained-rule {margin-top:8rpx;line-height:1.5}

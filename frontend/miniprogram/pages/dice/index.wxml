@@ -48,7 +48,7 @@
       <view class="row option">
         <text>模式</text>
         <view class="segments">
-          <button class="{{!prefs.cup ? 'chosen' : ''}}" bindtap="chooseMode" data-mode="public">公示</button>
+          <button class="{{!prefs.cup ? 'chosen' : ''}}" bindtap="chooseMode" data-mode="public">公开</button>
           <button class="{{prefs.cup ? 'chosen' : ''}}" bindtap="chooseMode" data-mode="cup">盖盅</button>
         </view>
       </view>
