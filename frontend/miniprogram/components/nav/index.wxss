@@ -1,6 +1,6 @@
 .nav { background:var(--bg);color:var(--ink); }
 .nav-inner { display:flex;align-items:center;padding-left:36rpx;gap:16rpx; }
-.brand-mark { width:44rpx;height:44rpx; }
+.brand-mark { width:44rpx;height:44rpx;display:block;border-radius:12rpx; }
 .nav-title { font-size:31rpx;letter-spacing:-1rpx;font-weight:700; }
 .nav-back { width:44px;height:44px;margin:0 0 0 -18rpx;display:flex;align-items:center;justify-content:center;background:transparent; }
 .chevron { width:19rpx;height:19rpx;border-left:4rpx solid currentColor;border-bottom:4rpx solid currentColor;transform:rotate(45deg); }
