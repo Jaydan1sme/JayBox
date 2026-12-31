@@ -1,15 +1,24 @@
 <view class="screen {{theme}}">
   <jb-nav title="JayBox"/>
   <view class="content">
-    <view class="home-heading row"><text>游戏大厅</text><button class="settings" aria-label="设置" bindtap="showSettings"><image src="/assets/settings.svg"/></button></view>
+    <view class="home-heading row">
+      <text>游戏大厅</text>
+      <button class="settings" aria-label="设置" bindtap="showSettings"><image src="/assets/settings.svg"/></button>
+    </view>
     <view class="shelves">
       <button wx:for="{{games}}" wx:key="path" id="{{item.path}}" data-index="{{index}}" class="game {{item.art}}" bindtap="play" hover-class="press">
-        <view class="copy"><text class="kind">{{item.category}}</text><text class="game-title">{{item.name}}</text><text class="english">{{item.en}}</text></view>
-        <image class="art" mode="aspectFit" src="/assets/{{item.art}}.svg"/>
-        <view class="arrow" aria-hidden="true">›</view>
+        <view class="game-copy">
+          <text class="game-title">{{item.name}}</text>
+          <text class="english">{{item.en}}</text>
+          <text class="kind">{{item.category}}</text>
+        </view>
+        <image class="art" mode="aspectFit" src="/assets/{{item.art}}.svg" aria-hidden="true"/>
       </button>
     </view>
-    <view class="foot"><text>Designed by</text><text class="author">Jaydan1sme</text></view>
+    <view class="foot">
+      <text>Designed by</text>
+      <image class="author" mode="aspectFit" src="/assets/jaydan1sme.svg" aria-label="Jaydan1sme"/>
+    </view>
   </view>
   <view wx:if="{{settings}}" class="sheet-mask" bindtap="hideSettings">
     <view class="sheet" catchtap="noop">
